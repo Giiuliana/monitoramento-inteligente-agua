@@ -57,8 +57,6 @@ O ESP32 integra o módulo Wi-Fi, sem necessidade de uma interface serial-USB int
 | Logic Analyzer | D1 | GPIO25 |
 | Logic Analyzer | GND | GND.1 |
 
-O botão utiliza o pull-up interno do ESP32. A ligação direta do buzzer e a alimentação de 5 V do HX711 correspondem ao modelo virtual. Para a montagem física proposta, prevê-se buzzer magnético de 5 V com transistor BC548, resistor de 1 kΩ e diodo 1N4148; é necessário validar a compatibilidade elétrica e os níveis lógicos do HX711 antes da montagem. A base de pesagem e a garrafa são conceituais: não foram fabricadas peças ou caixas por impressão 3D.
-
 ## Software e dependências
 
 - `sketch.ino`: firmware em C++ para o ESP32.
@@ -100,7 +98,7 @@ O GPIO26 marca o instante imediatamente anterior ao comando `tone()` para os ens
 | Limiar de variação | 20 mL |
 | Frequência do buzzer | 2.500 Hz |
 
-A massa em gramas é estimada por `(leitura - offset) * 1000 / 420`. O volume restante é calculado subtraindo 200 g da massa e limitando o resultado entre 0 e 1.000 mL. Uma redução de pelo menos 20 mL aumenta o consumo acumulado; um aumento de pelo menos 20 mL atualiza a referência sem zerar o consumo. O cálculo usa a aproximação de 1 g/mL para a densidade da água. O fator de calibração é específico da simulação.
+A massa em gramas é estimada por `(leitura - offset) * 1000 / 420`. O volume restante é calculado subtraindo 200 g da massa e limitando o resultado entre 0 e 1.000 mL. Uma redução de pelo menos 20 mL aumenta o consumo acumulado; um aumento de pelo menos 20 mL atualiza a referência sem zerar o consumo. O cálculo usa a aproximação de 1 g/mL para a densidade da água.
 
 ## Comunicação MQTT
 
@@ -171,10 +169,9 @@ O buzzer foi avaliado pela diferença entre a borda de subida do marcador GPIO26
 ## Limitações e melhorias futuras
 
 - A solução não distingue ingestão de água de derramamento ou retirada da garrafa da base.
-- O modelo virtual não substitui a calibração e a validação em hardware real.
 - O broker é público; o ESP32 usa comunicação sem TLS na porta 1883. Utilize apenas dados fictícios.
 - O QoS 0 não garante a entrega de todas as mensagens; eventos não enviados durante desconexões não são armazenados para retransmissão.
-- Melhorias previstas: detecção de retirada da garrafa, calibração física, armazenamento de eventos, broker privado com autenticação e TLS e painel de acompanhamento do histórico.
+- Melhorias previstas: detecção de retirada da garrafa, armazenamento de eventos e broker privado com autenticação e TLS.
 
 ## Referências técnicas
 
